@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tokigami · Japanese woodblock watch face for Wear OS</title>
+<meta name="description" content="Tokigami is a layered Japanese woodblock watch face for Wear OS 5 or later. Tilt your wrist and the paper scene moves with you. 16 colour themes, 5 scenes, ornate hands and 8 complications.">
+<meta name="theme-color" content="#1d3550">
+<link rel="canonical" href="https://jonafrank13.github.io/tokigami/">
+<link rel="icon" href="img/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonafrank13.github.io/tokigami/">
+<meta property="og:title" content="Tokigami · a living woodblock print for your wrist">
+<meta property="og:description" content="A layered Japanese woodblock watch face for Wear OS. Tilt your wrist and the scene moves with you.">
+<meta property="og:image" content="https://jonafrank13.github.io/tokigami/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/outfit_semibold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit_medium.ttf) format("truetype");font-weight:400 500;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit_semibold.ttf) format("truetype");font-weight:600 800;font-display:swap}
+:root{--indigo:#1d3550;--sea:#2c5878;--paper:#f6ecd6;--cream:#fbf7ee;--ink:#1c2a38;--sun:#d8452e;--gold:#c99a3b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.6 Outfit,system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--sea)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,h3{line-height:1.15;font-weight:600;margin:0}
+.wrap{max-width:1120px;margin:auto;padding:0 max(5vw,20px)}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#22405f,#1a3049);color:var(--paper);position:relative;overflow:hidden}
+.hero__art{position:absolute;left:0;top:0;bottom:0;width:56%;background:url(img/hero-art.webp) right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 75%,transparent);mask-image:linear-gradient(90deg,#000 75%,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;min-height:min(78vh,600px);padding-top:48px;padding-bottom:48px}
+.hero__copy{grid-column:2}
+.eyebrow{font-size:14px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin:0 0 10px}
+.hero h1{font-size:clamp(48px,8vw,88px);letter-spacing:-.02em}
+.hero p.lead{font-size:clamp(19px,2.4vw,24px);margin:14px 0 26px;max-width:28ch}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--paper);color:var(--indigo);font-weight:600;text-decoration:none}
+.pill span{width:10px;height:10px;border-radius:50%;background:var(--sun)}
+.meaning{margin:22px 0 0;font-size:15px;opacity:.85}
+
+/* sections */
+section{padding:72px 0}
+.section-title{font-size:clamp(30px,4vw,42px);margin-bottom:10px}
+.section-sub{margin:0 0 36px;max-width:60ch;opacity:.8}
+
+.gallery{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:28px 22px}
+.gallery figure{margin:0;text-align:center}
+.gallery img{width:100%;aspect-ratio:1;border-radius:50%;background:#0b0c0f;box-shadow:0 18px 30px -14px rgba(18,34,52,.55),0 0 0 6px #2a2c31,0 0 0 8px #8b8d91;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.gallery li:hover img{transform:translateY(-6px) rotate(-2deg)}}
+.gallery figcaption{margin-top:18px;font-weight:600}
+
+.alt{background:var(--paper)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.split img{border-radius:24px;box-shadow:0 24px 40px -20px rgba(18,34,52,.6);max-height:640px;width:auto;margin:auto}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.card{background:var(--cream);border-radius:20px;padding:24px 24px 20px;border:1px solid rgba(28,42,56,.1)}
+.alt .card{background:#fffaf0}
+.card h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.card h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--sun);flex:none}
+ul.ticks{margin:0;padding-left:20px}
+ul.ticks li{margin:4px 0}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin:6px 0}
+.note{font-size:15px;opacity:.8}
+
+footer{background:var(--indigo);color:var(--paper);padding:40px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{color:var(--paper)}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .hero__art{position:relative;width:100%;height:260px;background-position:center 30%;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:8px}
+  .hero__copy{grid-column:1}
+  .split{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero__art" role="img" aria-label="Paper-cut great wave in front of Mount Fuji and a red sun"></div>
+  <div class="wrap">
+    <div class="hero__copy">
+      <p class="eyebrow">Watch face for Wear OS</p>
+      <h1>Tokigami</h1>
+      <p class="lead">A tiny world, cut from paper. A layered Japanese woodblock scene that moves with your wrist.</p>
+      <span class="pill"><span aria-hidden="true"></span>Coming soon to Google Play</span>
+      <p class="meaning"><b>toki</b> (時): time &nbsp;·&nbsp; <b>kami</b> (紙): paper</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="looks">
+    <div class="wrap">
+      <h2 class="section-title" id="looks">Scenes, themes and hands</h2>
+      <p class="section-sub">A great wave curls in front of a snowy mountain, the sun sits in its halo, and paper lanterns hang from a rope above the sea. Mix 16 colour themes, 5 scenes and 5 ornate hand styles.</p>
+      <ul class="gallery">
+        <li><figure><img src="img/wear-1.webp" width="640" height="640" alt="Tokigami in Prussian blue with the great wave, Mount Fuji and red lanterns showing date, battery and weather" loading="lazy" decoding="async"><figcaption>The great wave</figcaption></figure></li>
+        <li><figure><img src="img/wear-2.webp" width="640" height="640" alt="Tokigami in deep indigo with gold hands over the wave scene" loading="lazy" decoding="async"><figcaption>Night indigo</figcaption></figure></li>
+        <li><figure><img src="img/wear-3.webp" width="640" height="640" alt="Tokigami with a red torii gate scene on warm wood-toned paper and a gold ring" loading="lazy" decoding="async"><figcaption>Torii gate</figcaption></figure></li>
+        <li><figure><img src="img/wear-4.webp" width="640" height="640" alt="Tokigami in matcha green with a red pagoda and square lanterns" loading="lazy" decoding="async"><figcaption>Pagoda in matcha</figcaption></figure></li>
+        <li><figure><img src="img/wear-5.webp" width="640" height="640" alt="Tokigami in ultramarine with gold lanterns, gold digits and the wave" loading="lazy" decoding="async"><figcaption>Ultramarine and gold</figcaption></figure></li>
+        <li><figure><img src="img/wear-6.webp" width="640" height="640" alt="Tokigami in vermilion red with hands only and no digital time" loading="lazy" decoding="async"><figcaption>Vermilion, hands only</figcaption></figure></li>
+        <li><figure><img src="img/wear-7.webp" width="640" height="640" alt="Tokigami at dusk with a bonsai pine, purple sky and teal sea" loading="lazy" decoding="async"><figcaption>Pine at dusk</figcaption></figure></li>
+        <li><figure><img src="img/wear-8.webp" width="640" height="640" alt="Tokigami always-on display: thin line art of the wave and mountain on black with the time" loading="lazy" decoding="async"><figcaption>Always-on display</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="alive">
+    <div class="wrap split">
+      <div>
+        <h2 class="section-title" id="alive">A scene that lives with your day</h2>
+        <p class="section-sub">Tilt your wrist and the layers shift, as if you were looking into a small paper theatre.</p>
+        <ul class="ticks">
+          <li>Layers move as you tilt your wrist, and you can turn this off</li>
+          <li>The moon shows the current phase</li>
+          <li>A folded paper crane glides around the dial to mark the seconds</li>
+          <li>Show digital time, hands, or both</li>
+          <li>Always-on display in simple line art on black</li>
+        </ul>
+      </div>
+      <img src="img/tilt.webp" width="540" height="960" alt="Phone screenshot showing the paper layers of Tokigami shifting as the watch tilts" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <section aria-labelledby="details">
+    <div class="wrap">
+      <h2 class="section-title" id="details">Make it yours</h2>
+      <p class="section-sub">Every option comes with a picture, so you can see it before you pick it.</p>
+      <div class="features">
+        <div class="card">
+          <h3>Style</h3>
+          <ul class="ticks">
+            <li>16 colour themes, including 4 mixed palettes</li>
+            <li>5 scenes: wave, torii gate, pagoda, pine, or open sea</li>
+            <li>5 ornate hands in paper, vermilion or gold: wave crest, katana, chrysanthemum, phoenix feather and folding fan</li>
+            <li>6 papers and prints, and 8 matching sets of lanterns, ring and info panels</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Information at a glance</h3>
+          <ul class="ticks">
+            <li>Week number, time and seconds, with your next event below</li>
+            <li>Heart rate, distance with a goal bar, calories and steps</li>
+            <li>Weather in the clouds: temperature, high and low, chance of rain</li>
+            <li>8 complications you can change, 4 of them inside the paper lanterns</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Set it up</h3>
+          <ol class="steps">
+            <li>Install Tokigami on your watch.</li>
+            <li>Touch and hold your current watch face, then choose Tokigami.</li>
+            <li>Touch and hold again and tap Customize to change colours, hands and information.</li>
+          </ol>
+          <p class="note">For watches with Wear OS 5 or later (API 34), such as Galaxy Watch Ultra. It does not work on Tizen watches or on phones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="lanterns">
+    <div class="wrap split">
+      <img src="img/lanterns.webp" width="540" height="960" alt="Phone screenshot of Tokigami's four paper lanterns, each holding a complication" loading="lazy" decoding="async">
+      <div>
+        <h2 class="section-title" id="lanterns">Good to know</h2>
+        <ul class="ticks">
+          <li>Some information depends on your watch and the apps on it. Phone battery, for example, needs a separate app that provides it, and then you can put it in any lantern.</li>
+          <li>Distance and calories are estimates based on your steps. The distance bar follows your step goal.</li>
+          <li>Heart rate, and the small letter beside it, are a quick guide only. They are not medical advice.</li>
+          <li>No ads, no analytics, no accounts. Tokigami collects nothing. See the <a href="privacy-policy.html">privacy policy</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Tokigami · made by <a href="https://jonafrank13.github.io/">Jona Frank</a></p>
+    <nav aria-label="Footer">
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="mailto:jona.mailbox@gmail.com">Support</a>
+      <a href="https://github.com/jonafrank13/tokigami">Source of this page</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
