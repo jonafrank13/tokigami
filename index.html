@@ -53,6 +53,15 @@ section{padding:72px 0}
 .gallery figcaption{margin-top:18px;font-weight:600}
 
 .alt{background:var(--paper)}
+.explore{padding-top:56px}
+.explore .wrap{max-width:1320px}
+.explore__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:24px}
+.explore__head .section-sub{margin:0}
+.explore__open{font-weight:600;white-space:nowrap}
+.explore__frame{display:block;width:100%;height:min(920px,calc(100vh - 40px));min-height:560px;border:0;border-radius:28px;background:#f3d9cc;box-shadow:0 30px 60px -30px rgba(18,34,52,.55),0 0 0 1px rgba(28,42,56,.08)}
+.explore__note{margin:14px 4px 0;font-size:14px;opacity:.7}
+.pill--link{margin-left:10px;background:transparent;color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}
+.pill--link:hover{background:rgba(246,236,214,.12)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .split img{border-radius:24px;box-shadow:0 24px 40px -20px rgba(18,34,52,.6);max-height:640px;width:auto;margin:auto}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
@@ -88,13 +97,27 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
       <p class="eyebrow">Watch face for Wear OS</p>
       <h1>Tokigami</h1>
       <p class="lead">A tiny world, cut from paper. A layered Japanese woodblock scene that moves with your wrist.</p>
-      <span class="pill"><span aria-hidden="true"></span>Coming soon to Google Play</span>
+      <span class="pill"><span aria-hidden="true"></span>Coming soon to Google Play</span><a class="pill pill--link" href="#explore">Try it live &darr;</a>
       <p class="meaning"><b>toki</b> (時): time &nbsp;·&nbsp; <b>kami</b> (紙): paper</p>
     </div>
   </div>
 </header>
 
 <main>
+  <section class="explore" id="explore" aria-labelledby="explore-title">
+    <div class="wrap">
+      <div class="explore__head">
+        <div>
+          <h2 class="section-title" id="explore-title">Explore the watch face</h2>
+          <p class="section-sub">Try it right here: change the colours, scene, paper, layers, hands and information, scrub the time of day, and switch to the always-on screen. Move your pointer over the watch to tilt it.</p>
+        </div>
+        <a class="explore__open" href="explore/">Open full screen &rarr;</a>
+      </div>
+      <iframe class="explore__frame" src="explore/" title="Interactive Tokigami watch face: customise colours, scene, paper, layers and hands" allow="fullscreen"></iframe>
+      <p class="explore__note">An interactive design preview. Some options here go beyond what the watch offers today, and readings are sample values.</p>
+    </div>
+  </section>
+
   <section aria-labelledby="looks">
     <div class="wrap">
       <h2 class="section-title" id="looks">Scenes, themes and hands</h2>
